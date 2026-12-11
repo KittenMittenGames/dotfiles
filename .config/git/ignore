@@ -1,1 +1,4 @@
 **/.claude/settings.local.json
+
+# Per-repo nvim config (loaded via 'exrc'; personal, never committed)
+.nvim.lua

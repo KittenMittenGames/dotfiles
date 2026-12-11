@@ -1,0 +1,4 @@
+# AUR packages (installed via yay)
+sesh-bin
+# gdformat/gdlint (backs the gdformat required-command; pip-only upstream)
+gdtoolkit

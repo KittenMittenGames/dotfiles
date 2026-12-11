@@ -21,10 +21,9 @@ vim.pack.add {
   'https://github.com/nvim-lua/plenary.nvim',
   'https://github.com/nvim-tree/nvim-web-devicons',
   'https://github.com/tpope/vim-sleuth',
-  'https://github.com/github/copilot.vim',
   'https://github.com/lewis6991/gitsigns.nvim',
   'https://github.com/folke/which-key.nvim',
-  { src = 'https://github.com/nvim-telescope/telescope.nvim', version = '0.1.x' },
+  { src = 'https://github.com/nvim-telescope/telescope.nvim', version = 'master' },
   'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
   'https://github.com/nvim-telescope/telescope-ui-select.nvim',
   'https://github.com/stevearc/conform.nvim',
@@ -34,8 +33,6 @@ vim.pack.add {
   'https://github.com/folke/lazydev.nvim',
   'https://github.com/folke/todo-comments.nvim',
   'https://github.com/echasnovski/mini.nvim',
-  -- main branch: the frozen master branch crashes on nvim 0.12.3 (old-style
-  -- query directives). Needs the tree-sitter CLI (brew install tree-sitter-cli)
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
   'https://github.com/nvim-treesitter/nvim-treesitter-context',
   'https://github.com/lukas-reineke/indent-blankline.nvim',
@@ -53,7 +50,7 @@ require('gitsigns').setup {
     local gitsigns = require 'gitsigns'
     local function map(mode, l, r, opts)
       opts = opts or {}
-      opts.buffer = bufnr
+      opts.buf = bufnr
       vim.keymap.set(mode, l, r, opts)
     end
 
@@ -126,8 +123,10 @@ require('conform').setup {
   end,
   formatters_by_ft = {
     lua = { 'stylua' },
-    typescriptreact = { 'eslint_d' },
-    typescript = { 'eslint_d' },
+    -- typescriptreact = { 'eslint_d' },
+    -- typescript = { 'eslint_d' },
+    typescriptreact = { 'biome-check', 'biome' },
+    typescript = { 'biome-check', 'biome' },
     gdscript = { 'gdformat' },
     rust = { 'rustfmt' },
     ruby = { 'rubocop' },
@@ -187,7 +186,14 @@ require('lazydev').setup {
   },
 }
 
-require('todo-comments').setup { signs = false }
+require('todo-comments').setup {
+  signs = false,
+  -- REVIEW/NOCOMMIT: local-only review notes, collected into quickfix with
+  -- <leader>uq (see octo.lua); grep for them before committing
+  keywords = {
+    REVIEW = { icon = '', color = 'warning', alt = { 'NOCOMMIT' } },
+  },
+}
 
 require('mini.ai').setup { n_lines = 500 }
 -- surround comes from tpope/vim-surround (custom/plugins/vim-surround.lua)
@@ -215,6 +221,7 @@ local treesitter_parsers = {
   'json',
   'yaml',
   'gdscript',
+  'gdshader', -- Godot shader language; filetype registered in custom/plugins/godot.lua
   'c_sharp',
 }
 
@@ -227,7 +234,7 @@ vim.api.nvim_create_autocmd('FileType', {
   callback = function(args)
     local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
     if lang and pcall(vim.treesitter.start, args.buf, lang) then
-      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      vim.bo[args.buf].indentexpr = require('nvim-treesitter').indentexpr
     end
   end,
 })

@@ -1,0 +1,61 @@
+# Everforest Dark Hard prompt, matching nvim/tmux/fzf/bat.
+# Palette: bg0 #1e2326  fg #d3c6aa  green #a7c080  aqua #83c092
+#          yellow #dbbc7f  blue #7fbbb3  red #e67e80  grey #859289
+
+add_newline = true
+palette = "everforest_dark_hard"
+
+[palettes.everforest_dark_hard]
+fg = "#d3c6aa"
+red = "#e67e80"
+orange = "#e69875"
+yellow = "#dbbc7f"
+green = "#a7c080"
+aqua = "#83c092"
+blue = "#7fbbb3"
+purple = "#d699b6"
+grey = "#859289"
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold aqua)"
+
+[directory]
+style = "bold aqua"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+symbol = " "
+style = "green"
+
+[git_status]
+style = "yellow"
+
+[cmd_duration]
+min_time = 2000
+style = "grey"
+format = "took [$duration]($style) "
+
+[dotnet]
+symbol = "󰪮 "
+style = "purple"
+# heuristic detection only; `dotnet --version` on every prompt is slow
+heuristic = true
+
+[nodejs]
+symbol = " "
+style = "green"
+
+[rust]
+symbol = " "
+style = "orange"
+
+[lua]
+symbol = " "
+style = "blue"
+
+[python]
+symbol = " "
+style = "yellow"

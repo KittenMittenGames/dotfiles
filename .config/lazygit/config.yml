@@ -1,0 +1,24 @@
+git:
+  paging:
+    colorArg: always
+    pager: delta --dark --paging=never
+gui:
+  nerdFontsVersion: "3"
+  theme:
+    activeBorderColor:
+      - "#83c092"
+      - bold
+    inactiveBorderColor:
+      - "#859289"
+    selectedLineBgColor:
+      - "#2e383c"
+    optionsTextColor:
+      - "#7fbbb3"
+    cherryPickedCommitBgColor:
+      - "#374145"
+    cherryPickedCommitFgColor:
+      - "#83c092"
+    unstagedChangesColor:
+      - "#e67e80"
+    defaultFgColor:
+      - "#d3c6aa"

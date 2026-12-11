@@ -1,0 +1,8 @@
+# style name or JSON path (default "auto")
+style: "dark"
+# show local files only; no network
+local: true
+# use pager to display markdown
+pager: true
+# word-wrap at width
+width: 100

@@ -1,23 +1,55 @@
-font-family = JetBrains Mono
-theme = Gruvbox Dark Hard
+font-family = JetBrainsMono Nerd Font
+theme = Rose Pine
 mouse-hide-while-typing = true
+
+# Background image (cherry blossom), tracked in-repo alongside this config so
+# the relative path resolves identically on both machines (Ghostty resolves it
+# relative to this config file's directory). Ghostty decodes PNG/JPEG.
+background-image = background.jpg
+background-image-fit = cover
+background-image-position = center
+# Two-mode background, flipped by super+t (toggle_background_opacity):
+#   - see-through: background-opacity below (window is translucent so whatever's
+#     behind — e.g. a video — shows through; the image fades out too since
+#     background-image-opacity is RELATIVE to background-opacity).
+#   - blossom:     toggled to fully opaque; image shows at 1.0 * 0.4 = 0.4.
+# The toggle is a no-op when background-opacity >= 1, so the base value MUST stay
+# below 1. New windows launch see-through; press super+t for the image.
+# background-image-opacity: lower = dimmer image / more readable. Tune w/ super+r.
+background-image-opacity = 0.3
+background-opacity = 1.0
 scrollback-limit = 1000000
-command = /opt/homebrew/bin/fish
 
-keybind = unconsumed:ctrl+h=goto_split:left
-keybind = unconsumed:ctrl+j=goto_split:bottom
-keybind = unconsumed:ctrl+k=goto_split:top
-keybind = unconsumed:ctrl+l=goto_split:right
-
-keybind = ctrl+space>shift+5=new_split:right
-keybind = ctrl+space>j=new_split:down
-keybind = ctrl+a>k=new_split:up
-keybind = ctrl+a>l=new_split:right
-keybind = ctrl+space>z=toggle_split_zoom
-
-keybind = ctrl+a>n=next_tab
-keybind = ctrl+a>p=previous_tab
+# Multiplexing is handled by tmux, not Ghostty. Ghostty intentionally binds
+# nothing on ctrl+hjkl (so vim-tmux-navigator receives them) and nothing on
+# ctrl+space (the tmux prefix must pass through to tmux untouched).
+#
+# ctrl+a does NOT collide with the tmux prefix, so if you ever want native
+# Ghostty tabs alongside tmux you can re-enable these:
+#   keybind = ctrl+a>n=next_tab
+#   keybind = ctrl+a>p=previous_tab
 
 keybind = super+r=reload_config
 
+# Toggle between see-through (video behind) and the opaque blossom image.
+# macOS-only action; inert on Linux. Replaces the default super+t (new_tab),
+# which is unused here since tmux owns tabs.
+keybind = super+t=toggle_background_opacity
+
+# Shift+Enter sends ESC+CR (meta-Enter), which Claude Code treats as "insert
+# newline". Sending raw bytes sidesteps tmux/nvim modified-key forwarding,
+# which was flattening Shift+Enter to plain Enter (= submit).
+keybind = shift+enter=text:\x1b\r
+
+# Disable Ghostty's native split bindings — splits belong to tmux.
+keybind = super+d=unbind
+keybind = super+shift+d=unbind
+keybind = super+shift+enter=unbind
+keybind = super+[=unbind
+keybind = super+]=unbind
+
 window-save-state = always
+
+# OS seam: machine-local overrides (setup.sh creates os.conf; gitignored).
+# `?` = optional, so a missing file is fine. Shared settings stay above.
+config-file = ?os.conf

@@ -1,0 +1,25 @@
+# Arch/omarchy packages (official repos) — satisfies the required-commands
+# contract in setup.sh. Many ship with omarchy already; --needed makes that free.
+fish
+neovim
+tmux
+git
+github-cli
+fzf
+zoxide
+atuin
+starship
+eza
+glow
+fd
+bat
+lazygit
+yazi
+btop
+# java: JVM for the sonarlint language server
+jdk-openjdk
+ttf-jetbrains-mono-nerd
+# The Godot engine (not a required command) — provides the debug adapter (:6006)
+# and the in-editor LSP (:6005) that lsp/gdscript.lua falls back to. gdformat
+# comes from packages.aur; gdls is built with cargo by install_gdls in setup.sh.
+godot

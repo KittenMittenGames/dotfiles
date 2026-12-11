@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#
+# Godot "external editor" shim: jump the nvim instance editing this project to
+# {file}:{line}:{col}. nvim registers its server socket per-project in
+# custom/plugins/godot.lua; this reads that registry and drives it remotely.
+#
+# Configure in Godot > Editor Settings > Text Editor > External:
+#   Use External Editor:  on
+#   Exec Path:            <this file's absolute path>
+#   Exec Flags:           {project} {file} {line} {col}
+#
+# If no nvim is registered for the project (none open), a fresh terminal+nvim
+# is launched as a best-effort fallback.
+
+set -eu
+
+project="${1:-}"
+file="${2:-}"
+line="${3:-1}"
+col="${4:-1}"
+
+if [ -z "$project" ] || [ -z "$file" ]; then
+  echo "usage: godot-nvim {project} {file} [line] [col]" >&2
+  exit 2
+fi
+
+# Registry key: project path with '/' escaped to '%' (matches godot.lua).
+key=$(printf '%s' "$project" | sed 's#/#%#g')
+regfile="${XDG_CACHE_HOME:-$HOME/.cache}/nvim/godot-nvim/$key"
+server=$(cat "$regfile" 2>/dev/null || true)
+
+if [ -n "$server" ] && [ -S "$server" ]; then
+  # Open the file, then move the cursor and centre the view.
+  nvim --server "$server" --remote "$file"
+  nvim --server "$server" --remote-send "<C-\\><C-N>:${line}<CR>${col}|zz"
+  # Best-effort: raise the terminal so the jump is visible.
+  if [ "$(uname)" = Darwin ]; then
+    open -a Ghostty 2>/dev/null || true
+  fi
+  exit 0
+fi
+
+# Fallback: no running instance registered for this project — open one.
+if [ "$(uname)" = Darwin ]; then
+  open -na Ghostty --args -e nvim "+${line}" "$file"
+else
+  ghostty -e nvim "+${line}" "$file" &
+fi

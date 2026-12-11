@@ -1,0 +1,6 @@
+[push]
+	# Push a new branch with no upstream by auto-creating the matching remote
+	# branch and setting it as upstream, instead of erroring. Keeps local
+	# branches tracked so tools that key off upstream (e.g. Octo's in_pr_branch)
+	# recognise the PR branch. See docs/adr if this ever needs revisiting.
+	autoSetupRemote = true

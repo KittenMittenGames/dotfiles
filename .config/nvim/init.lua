@@ -6,10 +6,11 @@ require 'debugging'
 require 'appearance'
 require 'test'
 
--- compact virtual text everywhere except the cursor line, which gets the
--- full multi-line rendering instead
+-- Warnings and up get compact virtual text everywhere except the cursor line,
+-- which gets the full multi-line rendering for every severity. Info and hints
+-- otherwise stay as signs only.
 vim.diagnostic.config {
-  virtual_text = { current_line = false },
+  virtual_text = { current_line = false, severity = { min = vim.diagnostic.severity.WARN } },
   virtual_lines = { current_line = true },
 }
 

@@ -34,6 +34,11 @@ require('easy-dotnet').setup {
   debugger = {
     bin_path = netcoredbg,
   },
+  test_runner = {
+    -- neotest owns test signs/keymaps (custom/plugins/neotest.lua) — this
+    -- turns off easy-dotnet's own buffer signs so they don't double up
+    neotest_integration = true,
+  },
   lsp = {
     config = {
       settings = {
@@ -47,10 +52,30 @@ require('easy-dotnet').setup {
         ['csharp|formatting'] = {
           dotnet_organize_imports_on_format = true,
         },
+        -- lets go-to-definition decompile compiled package references
+        -- (e.g. MiGDL.SDK) instead of doing nothing when no source is available
+        ['csharp|navigation'] = {
+          dotnet_navigate_to_decompiled_sources = true,
+          dotnet_navigate_to_source_link_and_embedded_sources = true,
+        },
       },
     },
   },
 }
+
+-- Re-pick the cached solution (keyed by cwd) and restart roslyn against it,
+-- for repos with multiple .sln files
+vim.keymap.set('n', '<leader>ds', function()
+  local current_solution = require 'easy-dotnet.current_solution'
+  current_solution.pick_solution(function(picked)
+    if not picked then
+      return
+    end
+    current_solution.set_solution(picked)
+    vim.notify('Selected solution: ' .. vim.fs.basename(picked))
+    require('easy-dotnet.roslyn.lsp').restart()
+  end)
+end, { desc = 'Dotnet: Switch solution + restart roslyn' })
 
 -- Attach to an already-running process (easy-dotnet only registers launch
 -- configurations)

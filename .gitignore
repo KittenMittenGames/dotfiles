@@ -1,1 +1,6 @@
 .DS_Store
+
+# Machine-local state — never shared between machines
+.config/fish/fish_variables
+.config/ghostty/os.conf
+.config/nvim/.netcoredbg_hist
